@@ -1,121 +1,145 @@
 import 'package:material_ui/material_ui.dart';
 
-void main() {
-  runApp(const MyApp());
-}
+import 'kartu_menu.dart';
+import 'menu.dart';
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+void main() => runApp(const MenuUmkmApp());
 
-  // This widget is the root of your application.
+class MenuUmkmApp extends StatelessWidget {
+  const MenuUmkmApp({super.key});
+
+  // Satu-satunya warna yang ditulis langsung; semua warna lain dari tema.
+  static const Color _warnaDasar = Color(0xFFB5541C);
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
+      title: 'Kedai Gomak Medan',
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        // This is the theme of your application.
-        //
-        // TRY THIS: Try running your application with "flutter run". You'll see
-        // the application has a purple toolbar. Then, without quitting the app,
-        // try changing the seedColor in the colorScheme below to Colors.green
-        // and then invoke "hot reload" (save your changes or press the "hot
-        // reload" button in a Flutter-supported IDE, or press "r" if you used
-        // the command line to start the app).
-        //
-        // Notice that the counter didn't reset back to zero; the application
-        // state is not lost during the reload. To reset the state, use hot
-        // restart instead.
-        //
-        // This works for code too, not just values: Most code changes can be
-        // tested with just a hot reload.
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: ColorScheme.fromSeed(seedColor: _warnaDasar),
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      darkTheme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: _warnaDasar,
+          brightness: Brightness.dark,
+        ),
+      ),
+      home: const HalamanMenu(),
     );
   }
 }
 
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
+/// Halaman utama. Stateless karena tidak menyimpan data yang berubah.
+class HalamanMenu extends StatelessWidget {
+  const HalamanMenu({super.key});
 
-  // This widget is the home page of your application. It is stateful, meaning
-  // that it has a State object (defined below) that contains fields that affect
-  // how it looks.
-
-  // This class is the configuration for the state. It holds the values (in this
-  // case the title) provided by the parent (in this case the App widget) and
-  // used by the build method of the State. Fields in a Widget subclass are
-  // always marked "final".
-
-  final String title;
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      // This call to setState tells the Flutter framework that something has
-      // changed in this State, which causes it to rerun the build method below
-      // so that the display can reflect the updated values. If we changed
-      // _counter without calling setState(), then the build method would not be
-      // called again, and so nothing would appear to happen.
-      _counter++;
-    });
+  void _tampilkanPesan(BuildContext context, String pesan) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(pesan)));
   }
 
   @override
   Widget build(BuildContext context) {
-    // This method is rerun every time setState is called, for instance as done
-    // by the _incrementCounter method above.
-    //
-    // The Flutter framework has been optimized to make rerunning build methods
-    // fast, so that you can just rebuild anything that needs updating rather
-    // than having to individually change instances of widgets.
+    final skema = Theme.of(context).colorScheme;
+    final teks = Theme.of(context).textTheme;
+
     return Scaffold(
-      appBar: AppBar(
-        // TRY THIS: Try changing the color here to a specific color (to
-        // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
-        // change color while the other colors stay the same.
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        // Here we take the value from the MyHomePage object that was created by
-        // the App.build method, and use it to set our appbar title.
-        title: Text(widget.title),
-      ),
-      body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
-        child: Column(
-          // Column is also a layout widget. It takes a list of children and
-          // arranges them vertically. By default, it sizes itself to fit its
-          // children horizontally, and tries to be as tall as its parent.
-          //
-          // Column has various properties to control how it sizes itself and
-          // how it positions its children. Here we use mainAxisAlignment to
-          // center the children vertically; the main axis here is the vertical
-          // axis because Columns are vertical (the cross axis would be
-          // horizontal).
-          //
-          // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
-          // action in the IDE, or press "p" in the console), to see the
-          // wireframe for each widget.
-          mainAxisAlignment: .center,
-          children: [
-            const Text('You have pushed the button this many times:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
+      appBar: AppBar(title: const Text('Kedai Gomak Medan')),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          // Bagian kepala: gambar, nama usaha, deskripsi singkat
+          ClipRRect(
+            borderRadius: BorderRadius.circular(16),
+            child: Image.asset(
+              'assets/images/header.jpg',
+              width: double.infinity,
+              height: 180,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) => Container(
+                width: double.infinity,
+                height: 180,
+                color: skema.primaryContainer,
+                alignment: Alignment.center,
+                child: Icon(
+                  Icons.restaurant,
+                  size: 64,
+                  color: skema.onPrimaryContainer,
+                ),
+              ),
             ),
-          ],
-        ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
+          ),
+          const SizedBox(height: 16),
+          Text('Kedai Gomak Medan', style: teks.headlineSmall),
+          const SizedBox(height: 4),
+          Text(
+            'Kedai keluarga yang menyajikan masakan khas Medan '
+            'dengan bumbu rumahan sejak 2015.',
+            style: teks.bodyMedium?.copyWith(color: skema.onSurfaceVariant),
+          ),
+          const SizedBox(height: 16),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              FilledButton.icon(
+                onPressed: () =>
+                    _tampilkanPesan(context, 'Pesanan dikirim ke dapur'),
+                icon: const Icon(Icons.shopping_bag_outlined),
+                label: const Text('Pesan Sekarang'),
+              ),
+              OutlinedButton.icon(
+                onPressed: () =>
+                    _tampilkanPesan(context, 'Membuka peta lokasi'),
+                icon: const Icon(Icons.map_outlined),
+                label: const Text('Lihat Lokasi'),
+              ),
+              TextButton.icon(
+                onPressed: () =>
+                    _tampilkanPesan(context, 'Tautan kedai dibagikan'),
+                icon: const Icon(Icons.share_outlined),
+                label: const Text('Bagikan'),
+              ),
+            ],
+          ),
+
+          // Bagian kontak: Card + ListTile (4 baris)
+          const SizedBox(height: 16),
+          const Card(
+            child: Column(
+              children: [
+                ListTile(
+                  leading: Icon(Icons.phone_outlined),
+                  title: Text('+62 812-0000-0000'),
+                ),
+                Divider(height: 1),
+                ListTile(
+                  leading: Icon(Icons.email_outlined),
+                  title: Text('halo@kedaigomak.example'),
+                ),
+                Divider(height: 1),
+                ListTile(
+                  leading: Icon(Icons.location_on_outlined),
+                  title: Text('Jl. Dr. Mansur No. 10, Medan'),
+                ),
+                Divider(height: 1),
+                ListTile(
+                  leading: Icon(Icons.schedule_outlined),
+                  title: Text('Buka setiap hari, 08.00-21.00 WIB'),
+                ),
+              ],
+            ),
+          ),
+
+          // Daftar menu
+          const SizedBox(height: 24),
+          Text('Daftar Menu', style: teks.titleLarge),
+          const SizedBox(height: 8),
+          for (final m in daftarMenu)
+            KartuMenu(nama: m.nama, harga: m.harga, kategori: m.kategori),
+        ],
       ),
     );
   }
