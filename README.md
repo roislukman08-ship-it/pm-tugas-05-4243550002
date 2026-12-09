@@ -72,7 +72,7 @@ assets/images/            foto header
 screenshot/               tangkapan layar terang dan gelap
 ```
 
-Sumber foto header: <sumber foto>
+Sumber foto header: dokumentasi pribadi.
 
 ## Pernyataan Penggunaan AI
 
