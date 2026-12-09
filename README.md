@@ -1,18 +1,32 @@
-# Halaman Menu UMKM Kuliner Medan
+# Tugas Rutin 5 Pemrograman Mobile: Halaman Menu UMKM Kuliner Medan
 
 Tugas Rutin 5 – Pemrograman Mobile (3KOM40215)
+
 Pertemuan 5: Pengantar Flutter dan Widget Basics dengan Material Design 3
 
 ## Identitas
 
-- Nama: <nama lengkap>
+- Nama: Muhammad Rois Lukman Damanik
 - NIM: 4243550002
-- Kelas: <kelas>
+- Kelas: PSIK 24 C
 - Program Studi Ilmu Komputer, FMIPA, Universitas Negeri Medan
 
 ## Deskripsi Singkat
 
 Aplikasi satu halaman untuk Kedai Gomak Medan (usaha fiktif). Halaman memuat foto dan identitas usaha, informasi kontak, serta daftar lima menu khas Medan. Pengunjung dapat menandai menu favorit dengan tombol hati, dan aplikasi mendukung mode terang dan gelap mengikuti pengaturan perangkat.
+
+## Fitur
+
+- **Kepala usaha.** Menampilkan foto header, nama usaha, dan deskripsi singkat. Jika file foto tidak ditemukan, aplikasi menampilkan ikon pengganti sehingga halaman tetap tampil.
+- **Tombol aksi.** Tiga tombol dengan tingkat penekanan berbeda: Pesan Sekarang (`FilledButton`), Lihat Lokasi (`OutlinedButton`), dan Bagikan (`TextButton`). Ketiganya menampilkan `SnackBar` sebagai simulasi, belum terhubung ke layanan pemesanan, peta, atau berbagi.
+- **Informasi kontak.** Satu `Card` berisi empat baris `ListTile`: nomor telepon, email, alamat, dan jam buka.
+- **Daftar menu.** Lima menu khas Medan (Mie Gomak, Soto Medan, Lontong Medan, Bika Ambon, Es Teh Susu). Setiap menu ditampilkan oleh widget `KartuMenu` yang memuat nama, harga berformat rupiah (misalnya Rp22.000), dan kategori dalam bentuk `Chip`.
+- **Menu favorit.** Tombol hati pada setiap menu dapat ditekan untuk menandai atau membatalkan favorit. Ikon berganti antara hati kosong dan hati terisi, dan `SnackBar` memberi tahu menu mana yang berubah.
+- **Tema Material 3.** Seluruh warna diturunkan dari satu seed color lewat `ColorScheme.fromSeed`. Mode terang dan gelap mengikuti pengaturan tema perangkat.
+- **Halaman dapat digulir.** Isi halaman memakai `ListView`, sehingga tetap nyaman dibaca pada layar kecil.
+- **Pengujian otomatis.** Satu widget test memastikan ikon favorit berubah dan `SnackBar` muncul setelah tombol hati ditekan.
+
+Batasan: status favorit hanya tersimpan selama aplikasi berjalan dan kembali kosong saat aplikasi dijalankan ulang, karena data belum disimpan ke penyimpanan lokal.
 
 ## Tangkapan Layar
 
