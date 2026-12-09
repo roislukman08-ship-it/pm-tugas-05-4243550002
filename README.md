@@ -72,8 +72,6 @@ assets/images/            foto header
 screenshot/               tangkapan layar terang dan gelap
 ```
 
-Sumber foto header: dokumentasi pribadi.
-
 ## Pernyataan Penggunaan AI
 
 Dalam mengerjakan tugas ini saya dibantu Claude untuk merancang struktur widget, menulis kode awal, dan menyusun draf README. Setelah itu aplikasi saya jalankan sendiri di browser dengan tampilan perangkat seluler, saya uji pada mode terang dan gelap, dan saya periksa dengan `flutter analyze` serta `flutter test` sampai tidak ada masalah. Saya juga mempelajari kodenya supaya bisa menjelaskannya sendiri.
