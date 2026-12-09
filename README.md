@@ -1,17 +1,12 @@
 # Tugas Rutin 5 Pemrograman Mobile: Halaman Menu UMKM Kuliner Medan
 
-Tugas Rutin 5 – Pemrograman Mobile (3KOM40215)
-
-Pertemuan 5: Pengantar Flutter dan Widget Basics dengan Material Design 3
-
 ## Identitas
 
 - Nama: Muhammad Rois Lukman Damanik
 - NIM: 4243550002
 - Kelas: PSIK 24 C
-- Program Studi Ilmu Komputer, FMIPA, Universitas Negeri Medan
 
-## Deskripsi Singkat
+## Deskripsi 
 
 Aplikasi satu halaman untuk Kedai Gomak Medan (usaha fiktif). Halaman memuat foto dan identitas usaha, informasi kontak, serta daftar lima menu khas Medan. Pengunjung dapat menandai menu favorit dengan tombol hati, dan aplikasi mendukung mode terang dan gelap mengikuti pengaturan perangkat.
 
@@ -64,17 +59,6 @@ Widget tree adalah susunan widget yang saya tulis di method `build()`, mulai dar
 
 `MenuUmkmApp`, `HalamanMenu`, dan `KartuMenu` saya buat Stateless karena tampilannya hanya bergantung pada parameter atau data tetap, dan tidak ada nilai yang berubah akibat interaksi pengguna. Daftar menu, kontak, dan tema tidak berubah selama aplikasi berjalan. `TombolFavorit` saya buat Stateful karena menyimpan status `_favorit` yang berubah saat ikon hati ditekan. State itu sengaja dibatasi pada widget kecil ini, sehingga saat `setState()` dipanggil hanya tombol tersebut yang dibangun ulang, bukan seluruh halaman. Dengan begitu perubahan tetap ringan dan kode lebih mudah dipahami.
 
-## Spesifikasi yang Dipenuhi
-
-| Spesifikasi wajib | Penerapan |
-|---|---|
-| `MaterialApp` dengan `ColorScheme.fromSeed` dan `darkTheme`, tanpa warna langsung selain seed color | `lib/main.dart`; warna lain diambil dari `Theme.of(context)` |
-| Kepala berisi gambar, nama usaha, deskripsi; kontak memakai `Card` + `ListTile` minimal 3 baris | `HalamanMenu`; kontak 4 baris |
-| Minimal 4 menu lewat widget `KartuMenu` Stateless (nama, harga, kategori `Chip`) | `lib/kartu_menu.dart`; 5 menu di `lib/menu.dart` |
-| Tombol favorit (ikon hati) Stateful kecil, ikon berubah, `SnackBar` tampil | `lib/tombol_favorit.dart` |
-| Minimal 4 komponen Material 3 berbeda | `FilledButton`, `OutlinedButton`, `TextButton`, `IconButton`, `Chip`, `Card`, `ListTile`, `SnackBar` |
-| Satu widget test untuk perubahan ikon favorit | `test/widget_test.dart` |
-| `flutter analyze` tanpa error, `flutter test` lulus | Sudah dijalankan, keduanya bersih |
 
 ## Struktur Proyek
 
